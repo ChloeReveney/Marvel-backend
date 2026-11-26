@@ -1,0 +1,25 @@
+const express = require("express");
+const axios = require("axios");
+const router = express.Router();
+
+router.get("/comics", async (req, res) => {
+  try {
+    let limit = 100;
+    let filters = "";
+    if (req.query.page) {
+      let skip = (req.query.page - 1) * limit;
+      filters = filters + `&skip=${skip}`;
+    }
+    if (req.query.title) {
+      filters = filters + `&title=${req.query.title}`;
+    }
+    const response = await axios.get(
+      `https://lereacteur-marvel-api.herokuapp.com/comics?apiKey=${process.env.API_key}&${filters}`,
+    );
+    return res.status(200).json(response.data);
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
+});
+
+module.exports = router;
