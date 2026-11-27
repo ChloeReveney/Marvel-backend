@@ -5,6 +5,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+mongoose.connect("process.env.MONGODB_URI");
 
 app.get("/", (req, res) => {
   try {
@@ -25,6 +26,10 @@ app.use(comicsRoute);
 // IMPORT ROUTE COMICSOFACHARACTER
 const comicsOfACharacterRoute = require("./routes/comicsOfACharacter");
 app.use(comicsOfACharacterRoute);
+
+// IMPORT ROUTES USER
+const userRoutes = require("./routes/user");
+app.use(userRoutes);
 
 app.all(/.*/, (req, res) => {
   return res.status(404).json("Not found");
